@@ -123,26 +123,7 @@ class StateManager {
     let goals = { yearlyTarget: 24, monthlyTarget: 2, currentYear: 2026 };
     let streak = { current: 7, lastCheckIn: new Date().toISOString().split('T')[0], checkedToday: true };
 
-    if (userId === 'user-eleanor' || userId === 'guest') {
-      books = JSON.parse(JSON.stringify(ELEANOR_BOOKS));
-      journal = JSON.parse(JSON.stringify(ELEANOR_JOURNAL));
-      activities = [
-        { id: 'act-1', text: 'Read 24 pages in <strong>The Alchemist</strong>', time: 'Today, 2 hours ago' },
-        { id: 'act-2', text: 'Updated progress to page 218 in <strong>The Silent Patient</strong>', time: 'Yesterday' },
-        { id: 'act-3', text: 'Added journal entry for <strong>The Alchemist</strong>', time: '3 days ago' },
-        { id: 'act-4', text: 'Added <strong>The Book Thief</strong> to Want to Read', time: 'Last week' }
-      ];
-    } else if (userId === 'user-julian') {
-      books = JSON.parse(JSON.stringify(JULIAN_BOOKS));
-      journal = JSON.parse(JSON.stringify(JULIAN_JOURNAL));
-      activities = [
-        { id: 'act-j1', text: 'Completed reading <strong>The Silent Patient</strong> ★★★★★', time: 'Last week' },
-        { id: 'act-j2', text: 'Turned 40 pages in <strong>The Book Thief</strong>', time: 'Yesterday' }
-      ];
-      goals = { yearlyTarget: 30, monthlyTarget: 3, currentYear: 2026 };
-      streak = { current: 14, lastCheckIn: new Date().toISOString().split('T')[0], checkedToday: true };
-    } else {
-      // New user personalized welcome library
+
       books = [
         {
           id: 'book-welcome',
@@ -178,7 +159,7 @@ class StateManager {
       ];
       goals = { yearlyTarget: 12, monthlyTarget: 1, currentYear: 2026 };
       streak = { current: 1, lastCheckIn: new Date().toISOString().split('T')[0], checkedToday: true };
-    }
+
 
     const state = {
       books,
